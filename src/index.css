@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Neon Brand Colors */
+  --color-neon-green: #CCFF00;
+  --color-neon-blue: #00F0FF;
+  --color-deep-black: #0A0A0A;
+  --color-panel-bg: rgba(255, 255, 255, 0.05);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes accordion-down {
+    from {
+      height: 0
+    }
+
+    to {
+      height: var(--radix-accordion-content-height)
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height)
+    }
+
+    to {
+      height: 0
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Default to Dark Mode variables directly for this "Dark Concept" app */
+    --background: 0 0% 4%;
+    /* #0A0A0A */
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 73 100% 50%;
+    /* #CCFF00 Neon Green */
+    --primary-foreground: 0 0% 0%;
+    /* Black text on neon */
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 73 100% 50%;
+    /* Neon Green Ring */
+
+    --radius: 0.75rem;
+    /* More rounded modern look */
+  }
+
+  /* Force dark mode styles even if system is light, since we want a specific vibe */
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(204, 255, 0, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .glass-panel-hover {
+    @apply hover:bg-white/10 transition-all duration-300;
+  }
+
+  .text-neon-green {
+    color: #CCFF00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.3);
+  }
+
+  .text-neon-blue {
+    color: #00F0FF;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+  }
+
+  .neon-border {
+    border: 1px solid rgba(204, 255, 0, 0.3);
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.1);
+  }
+}
